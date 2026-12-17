@@ -9,6 +9,7 @@
       background: #fdf9f3;
       margin: 0;
       padding: 0;
+      overflow: hidden; /* Empêche de faire défiler la page */
     }
     header {
       background-color: #3e2c23;
@@ -46,9 +47,40 @@
       background-color: #eee1cd;
       color: #333;
     }
+
+    /* Styles pour l'écran de maintenance */
+    .maintenance-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.85); /* Assombrit l'écran */
+      backdrop-filter: blur(4px); /* Ajoute un léger flou derrière */
+      z-index: 9999; /* Place l'écran au-dessus de tout le reste */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .maintenance-message {
+      font-size: 2.2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
   </style>
 </head>
 <body>
+
+<!-- Écran de maintenance -->
+<div class="maintenance-overlay">
+  <div class="maintenance-message">
+    🚧 Travaux en cours, revenez plus tard !
+  </div>
+</div>
 
 <header>
   <h1>Bienvenue dans l'univers de la Mythologie Grecque</h1>
