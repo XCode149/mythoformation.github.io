@@ -118,10 +118,38 @@
             color: #8C2D19;
             border-bottom: 2px solid #8C2D19;
         }
+        /* Styles pour l'écran de maintenance */
+    .maintenance-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.85); /* Assombrit l'écran */
+      backdrop-filter: blur(4px); /* Ajoute un léger flou derrière */
+      z-index: 9999; /* Place l'écran au-dessus de tout le reste */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .maintenance-message {
+      font-size: 2.2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
+<!-- Écran de maintenance -->
+<div class="maintenance-overlay">
+  <div class="maintenance-message">
+    🚧 Travaux en cours, revenez plus tard !
+  </div>
+</div>
     <!-- ======================================================================
          EN-TÊTE COMMUN À TOUTES LES PAGES
          Pour changer la date globale, modifiez le texte dans .site-date.
