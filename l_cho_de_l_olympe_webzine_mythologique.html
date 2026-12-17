@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Écho de l'Olympe — Journal de mythologie grecque</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Polices classiques éditoriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F3EC',
+                        'paper-alt': '#EDE8DC',
+                        ink: '#1B1917',
+                        'ink-muted': '#57534E',
+                        rule: '#D6D0C4',
+                        accent: '#8C2D19',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serif: ['"Libre Baskerville"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base éditoriale papier mat */
+        body {
+            background-color: #F6F3EC;
+            color: #1B1917;
+            font-family: 'Libre Baskerville', Georgia, serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Filets typographiques */
+        .rule-double-top {
+            border-top: 3px double #1B1917;
+        }
+        .rule-double-bottom {
+            border-bottom: 3px double #1B1917;
+        }
+
+        /* Texte justifié façon colonne de journal */
+        .press-body {
+            text-align: justify;
+            hyphens: auto;
+            font-size: 0.875rem;
+            line-height: 1.55;
+        }
+
+        /* Lettrine sobre */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 3.1em;
+            float: left;
+            line-height: 0.78;
+            padding-right: 0.1em;
+            padding-top: 0.06em;
+            color: #1B1917;
+        }
+
+        /* Colonnes de presse */
+        .cols-3 {
+            column-count: 1;
+            column-gap: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .cols-3 { column-count: 2; }
+        }
+        @media (min-width: 1280px) {
+            .cols-3 { column-count: 3; }
+        }
+
+        .cols-2 {
+            column-count: 1;
+            column-gap: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .cols-2 { column-count: 2; }
+        }
+
+        /* Pliure centrale très discrète pour la double page 2-3 */
+        @media (min-width: 1024px) {
+            .spread-left {
+                border-right: 1px solid #C8C1B4;
+                box-shadow: inset -14px 0 18px -16px rgba(27, 25, 23, 0.25);
+            }
+            .spread-right {
+                box-shadow: inset 14px 0 18px -16px rgba(27, 25, 23, 0.18);
+            }
+        }
+
+        /* Liens soulignés sobres */
+        .link-editorial {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+        }
+        .link-editorial:hover {
+            color: #8C2D19;
+        }
+
+        /* Lien de navigation actif */
+        .nav-active {
+            color: #8C2D19;
+            border-bottom: 2px solid #8C2D19;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ======================================================================
+         EN-TÊTE COMMUN À TOUTES LES PAGES
+         Pour changer la date globale, modifiez le texte dans .site-date.
+    ======================================================================= -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between border-b border-ink pb-2 gap-2">
+            <div>
+                <a href="#accueil" onclick="navigateTo('accueil'); return false;" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-none block">
+                    L'Écho de l'Olympe
+                </a>
+                <p class="font-sans text-xs text-ink-muted uppercase tracking-[0.18em] mt-1.5">
+                    Journal indépendant de mythologie grecque
+                </p>
+            </div>
+            <div class="font-sans text-xs text-ink-muted sm:text-right site-date">
+                <!-- POUR MODIFIER LA DATE DU JOUR, CHANGEZ LA LIGNE CI-DESSOUS -->
+                Jeudi 17 décembre 2026<br>
+                <span class="text-accent font-medium">Édition en ligne &amp; mensuelle</span>
+            </div>
+        </div>
+
+        <!-- Menu principal (séparé par un filet noir fin) -->
+        <nav aria-label="Navigation principale" class="flex flex-wrap items-center gap-x-6 gap-y-2 py-2.5 border-b border-ink font-sans text-xs sm:text-sm uppercase tracking-wider font-medium">
+            <button type="button" data-page-target="accueil" class="nav-btn py-1 nav-active transition-colors">
+                Accueil
+            </button>
+            <button type="button" data-page-target="journal" class="nav-btn py-1 hover:text-accent transition-colors">
+                Le Journal
+            </button>
+            <button type="button" data-page-target="breves" class="nav-btn py-1 hover:text-accent transition-colors">
+                Brèves
+            </button>
+            <button type="button" data-page-target="archives" class="nav-btn py-1 hover:text-accent transition-colors">
+                Archives
+            </button>
+        </nav>
+    </header>
+
+    <!-- ======================================================================
+         CONTENEUR DES PAGES (UNE SEULE PAGE AFFICHÉE À LA FOIS)
+    ======================================================================= -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================================================================
+             PAGE 1 : ACCUEIL (LA UNE NUMÉRIQUE)
+        =================================================================== -->
+        <section id="page-accueil" class="app-page space-y-10">
+
+            <!-- Tableau « En ce moment sur le site » (style avis de rédaction) -->
+            <div class="border border-ink bg-paper-alt/40 p-5 sm:p-6">
+                <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent border-b border-rule pb-2 mb-4">
+                    En ce moment sur le site
+                </h2>
+                <dl class="divide-y divide-rule font-serif text-sm sm:text-base">
+                    <!-- STATUT DU JOURNAL DU MOIS -->
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                        <dt class="sm:col-span-3 font-sans text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                            Journal
+                        </dt>
+                        <dd class="sm:col-span-9">
+                            <!-- POUR MODIFIER LE STATUT DU JOURNAL, CHANGEZ LE TEXTE CI-DESSOUS -->
+                            <strong>Le numéro de décembre est sorti !</strong>
+                            <a href="#journal" onclick="openIssue('issue-12', 'page1'); return false;" class="link-editorial text-accent ml-2 text-sm font-sans">
+                                Lire le N°12 &rarr;
+                            </a>
+                        </dd>
+                    </div>
+
+                    <!-- STATUT DE LA BRÈVE DU JOUR -->
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                        <dt class="sm:col-span-3 font-sans text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                            Brève du jour
+                        </dt>
+                        <dd class="sm:col-span-9 text-ink-muted italic">
+                            <!-- POUR MODIFIER LE STATUT DE LA BRÈVE DU JOUR, CHANGEZ LE TEXTE CI-DESSOUS -->
+                            La brève du jour est encore en préparation…
+                        </dd>
+                    </div>
+
+                    <!-- DERNIÈRE MISE À JOUR -->
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                        <dt class="sm:col-span-3 font-sans text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                            Dernière mise à jour
+                        </dt>
+                        <dd class="sm:col-span-9 font-sans text-sm">
+                            <!-- POUR MODIFIER LA DATE DE MISE À JOUR, CHANGEZ LE TEXTE CI-DESSOUS -->
+                            17 décembre 2026
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Mise en avant éditoriale en 2 colonnes -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                <!-- Colonne gauche : Dernier numéro du journal -->
+                <div class="lg:col-span-7 border-t-2 border-ink pt-4">
+                    <div class="font-sans text-xs uppercase tracking-wider text-ink-muted mb-2">
+                        Dernière parution mensuelle — N°12
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight text-ink mb-4">
+                        Athènes sous tension : la querelle entre Poséidon et Athéna ravivée
+                    </h1>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                        <!-- Couverture miniature -->
+                        <div class="sm:col-span-5 border border-ink p-1 bg-paper">
+                            <img src="https://placehold.co/420x520/1B1917/F6F3EC?text=N%C2%B012+%E2%80%94+D%C3%A9c.+2026"
+                                 onerror="this.src='https://placehold.co/420x520/1B1917/F6F3EC?text=Journal'"
+                                 alt="Couverture du numéro 12"
+                                 class="w-full h-auto block">
+                        </div>
+                        <div class="sm:col-span-7 space-y-4">
+                            <p class="press-body text-ink/90">
+                                Alors que les vagues du cap Sounion gagnent les terres d'Attique, les prêtres de l'Érechthéion s'inquiètent d'un refroidissement durable entre la cité et le seigneur des mers. Notre dossier de décembre revient sur les origines et les échos de cette rivalité.
+                            </p>
+                            <p class="press-body text-ink/90">
+                                À lire également dans ce numéro : notre édito sur la mémoire des récits antiques et une double page consacrée aux plaintes qui s'accumulent aux portes du Tartare.
+                            </p>
+                            <button type="button" onclick="openIssue('issue-12', 'page1')" class="inline-block font-sans text-xs uppercase tracking-widest font-semibold border border-ink bg-ink text-paper px-5 py-2.5 hover:bg-accent hover:border-accent transition-colors">
+                                Ouvrir le journal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Dernière brève publiée -->
+                <div class="lg:col-span-5 border-t-2 border-ink pt-4">
+                    <div class="font-sans text-xs uppercase tracking-wider text-ink-muted mb-2">
+                        Dernière brève publiée
+                    </div>
+                    <article class="border-b border-rule pb-5 mb-4">
+                        <div class="font-sans text-xs text-accent font-medium mb-1">
+                            16 décembre 2026 — Créatures
+                        </div>
+                        <h3 class="font-display text-2xl font-bold leading-snug mb-2">
+                            Le Minotaure aperçu en train de réorganiser le Labyrinthe
+                        </h3>
+                        <p class="press-body text-ink/90">
+                            Selon des marchands crétois de retour de Cnossos, plusieurs couloirs auraient été modifiés durant la nuit afin de dérouter les aventuriers munis de pelotes de laine.
+                        </p>
+                    </article>
+                    <a href="#breves" onclick="navigateTo('breves'); return false;" class="font-sans text-xs uppercase tracking-wider font-semibold link-editorial">
+                        Voir toutes les brèves &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mot du rédacteur -->
+            <aside class="border-t border-b border-rule py-6 max-w-3xl">
+                <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted mb-2">
+                    Mot du rédacteur
+                </h2>
+                <!-- POUR MODIFIER LE MOT DU RÉDACTEUR, CHANGEZ LE TEXTE CI-DESSOUS -->
+                <p class="font-serif text-sm sm:text-base italic leading-relaxed text-ink/90">
+                    « Bienvenue sur ce petit coin de toile consacré aux histoires qui nous viennent de la Grèce antique. Ici, tout est écrit à la main, à mon rythme : une brève dès que je trouve un sujet qui m'amuse ou m'intrigue, et un vrai numéro de journal une fois par mois pour prendre le temps de creuser. Bonne lecture ! »
+                </p>
+            </aside>
+
+        </section>
+
+        <!-- ==================================================================
+             PAGE 2 : LE JOURNAL (ÉDITION MENSUELLE FAÇON PRESSE PAPIER)
+        =================================================================== -->
+        <section id="page-journal" class="app-page hidden space-y-6">
+
+            <!-- Barre de contrôle sobre -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-ink pb-3 font-sans text-xs">
+                <div class="flex flex-wrap items-center gap-4">
+                    <button type="button" onclick="navigateTo('accueil')" class="link-editorial text-ink-muted hover:text-ink">
+                        &larr; Retour à l'Accueil
+                    </button>
+                    <label class="flex items-center gap-2 font-medium text-ink">
+                        <span class="uppercase tracking-wider text-ink-muted">Numéro :</span>
+                        <!-- POUR AJOUTER UN NUMÉRO, AJOUTEZ UNE <option> ICI ET UN BLOC <article class="journal-issue"> PLUS BAS -->
+                        <select id="issue-select" class="bg-paper border border-ink px-2.5 py-1.5 font-sans text-xs focus:outline-none focus:border-accent">
+                            <option value="issue-12">N°12 — Décembre 2026</option>
+                            <option value="issue-11">N°11 — Novembre 2026</option>
+                        </select>
+                    </label>
+                </div>
+
+                <!-- Sélecteur Page 1 / Double page 2-3 -->
+                <div class="flex items-center gap-4 uppercase tracking-wider font-semibold">
+                    <button type="button" id="btn-view-p1" class="pb-1 border-b-2 border-accent text-accent">
+                        Page 1 — Une &amp; Édito
+                    </button>
+                    <button type="button" id="btn-view-p23" class="pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink">
+                        Double page 2–3
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================================================
+                 NUMÉRO 12 — DÉCEMBRE 2026
+            =============================================================== -->
+            <article id="issue-12" class="journal-issue space-y-8">
+
+                <!-- ~~~~~~~~~~ PAGE 1 : LA UNE & L'ÉDITO ~~~~~~~~~~ -->
+                <div class="view-page1 border border-ink p-5 sm:p-8 lg:p-10 bg-paper">
+                    <div class="flex flex-wrap items-center justify-between font-sans text-[11px] uppercase tracking-wider text-ink-muted border-b border-ink pb-2 mb-3 gap-2">
+                        <span>N° 12 — Décembre 2026</span>
+                        <span>Mensuel de mythologie grecque</span>
+                        <span>Athènes &amp; l'Olympe</span>
+                    </div>
+
+                    <header class="text-center py-4 rule-double-top rule-double-bottom mb-6">
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink">
+                            L'Écho de l'Olympe
+                        </h1>
+                    </header>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Colonne principale -->
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="font-sans text-xs font-semibold uppercase tracking-widest text-accent">
+                                À la Une — Dossier pages 2 &amp; 3
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+                                Athènes sous tension : la querelle entre Poséidon et Athéna ravivée
+                            </h2>
+                            <p class="font-serif text-base italic text-ink-muted leading-relaxed">
+                                Les sources salées du cap Sounion débordent sur les terres d'Attique. Les prêtres de l'Érechthéion s'inquiètent d'un refroidissement durable entre la cité et le seigneur des mers.
+                            </p>
+                            <figure class="border border-rule p-1 bg-paper-alt/30">
+                                <img src="https://placehold.co/900x440/2B2623/F6F3EC?text=Temple+de+Poseidon+%E2%80%94+Cap+Sounion"
+                                     onerror="this.src='https://placehold.co/900x440/2B2623/F6F3EC?text=Illustration'"
+                                     alt="Temple de Poséidon"
+                                     class="w-full h-60 sm:h-72 object-cover">
+                                <figcaption class="font-sans text-[11px] text-ink-muted pt-1.5 px-1">
+                                    Gravure d'archive : les colonnes du cap Sounion face à la mer Égée avant l'assemblée d'hiver.
+                                </figcaption>
+                            </figure>
+
+                            <!-- Sommaire sobre de la double page -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-ink">
+                                <div>
+                                    <div class="font-sans text-[11px] uppercase tracking-wider text-accent font-semibold">Page 2</div>
+                                    <div class="font-display font-bold text-lg leading-snug">« Il y a une vraie souffrance au Tartare »</div>
+                                    <p class="font-sans text-xs text-ink-muted mt-1">Charon et les juges des Enfers face à l'allongement des délais.</p>
+                                </div>
+                                <div>
+                                    <div class="font-sans text-[11px] uppercase tracking-wider text-accent font-semibold">Page 3</div>
+                                    <div class="font-display font-bold text-lg leading-snug">Plus d'offrandes aux temples, plus de faveurs</div>
+                                    <p class="font-sans text-xs text-ink-muted mt-1">Hausse des libations sur les autels d'Apollon et de Déméter.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Encadré Édito -->
+                        <aside class="lg:col-span-4 border-l-0 lg:border-l border-ink lg:pl-6 pt-6 lg:pt-0 border-t lg:border-t-0 flex flex-col justify-between">
+                            <div>
+                                <div class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent border-b border-ink pb-1.5 mb-3">
+                                    Édito
+                                </div>
+                                <h3 class="font-display text-2xl font-bold leading-snug mb-3">
+                                    Ne jamais oublier le sel de la mémoire
+                                </h3>
+                                <div class="press-body space-y-3 text-ink/90">
+                                    <p class="drop-cap">
+                                        Dans un monde où les récits antiques sont parfois relégués aux vieilles bibliothèques, ce journal cherche simplement à leur redonner le souffle de l'actualité.
+                                    </p>
+                                    <p>
+                                        Les querelles de Poséidon et d'Athéna, les hésitations des oracles ou les révoltes des héros ne parlent pas seulement d'hier : elles éclairent nos passions, nos orgueils et nos espérances.
+                                    </p>
+                                    <p>
+                                        Bonne lecture de ce douzième numéro, et rendez-vous dès la page suivante pour la double page.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-3 border-t border-rule font-sans text-xs text-ink-muted">
+                                — La rédaction, décembre 2026
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- ~~~~~~~~~~ DOUBLE PAGE 2–3 (FIDÈLE À LA PHOTO JOINTE) ~~~~~~~~~~ -->
+                <div class="view-page23 hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 border border-ink bg-paper">
+
+                        <!-- PAGE 2 (GAUCHE) -->
+                        <div class="spread-left p-5 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <!-- En-tête de page 2 -->
+                                <div class="flex items-center justify-between border-b-2 border-ink pb-1 mb-2 font-sans text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sm">2</span>
+                                        <span class="bg-ink text-paper px-2 py-0.5 font-semibold">Mythologie</span>
+                                        <span class="font-medium text-ink">Le fait du jour</span>
+                                    </div>
+                                    <span class="text-ink-muted text-[11px]">Attique</span>
+                                </div>
+
+                                <!-- Localisation -->
+                                <div class="font-sans text-[11px] font-semibold text-ink mb-1">Athènes</div>
+
+                                <!-- Moitié gauche du grand titre traversant -->
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.35rem] leading-[1.08] tracking-tight text-ink mb-4 lg:text-right">
+                                    Quand la colère de Poséidon
+                                </h2>
+
+                                <!-- Article principal en colonnes serrées + encadré chiffré -->
+                                <div class="cols-3 press-body space-y-2.5">
+                                    <p class="font-bold">
+                                        L'année 2026 n'aura pas été florissante et se termine même par une nette tension entre la mer Égée et l'Acropole. Les mouvements des flots se multiplient et les échanges entre mortels et dieux se tendent.
+                                    </p>
+
+                                    <p class="drop-cap">
+                                        C'est un nouveau défi devant le temple d'Athéna. En ce vendredi de début décembre, une grande partie des marins de la cité est en prière pour obtenir un apaisement. L'activité maritime s'en trouve ralentie depuis plusieurs jours.
+                                    </p>
+
+                                    <!-- Petit encadré chiffré sur fond parchemin -->
+                                    <div class="bg-paper-alt border-t border-b border-ink p-2.5 my-2 break-inside-avoid text-center">
+                                        <div class="font-sans font-bold text-[11px] leading-tight text-ink">
+                                            3 467 offrandes recensées au cap Sounion en 2026
+                                        </div>
+                                    </div>
+
+                                    <p>
+                                        Le premier semestre a été marqué par une augmentation très significative des libations demandées par les navigateurs. La situation semble se stabiliser à l'approche du solstice, mais les oracles appellent à la prudence.
+                                    </p>
+
+                                    <p>
+                                        « Le repli sur soi n'est jamais une bonne réponse en période de tempête », confie un prêtre de l'Érechthéion. Selon lui, la construction d'un autel commun à Poséidon et Athéna permettrait de rouvrir un dialogue apaisé.
+                                    </p>
+
+                                    <p>
+                                        De leur côté, les envoyés de l'Olympe rappellent que Zeus lui-même suit l'affaire de près depuis son palais céleste.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Article secondaire bas de page 2 -->
+                            <div class="mt-6 pt-3 border-t-2 border-ink">
+                                <h3 class="font-display font-bold text-2xl leading-tight mb-2.5">
+                                    « Il y a une vraie souffrance au Tartare »
+                                </h3>
+                                <div class="cols-2 press-body space-y-2">
+                                    <p>
+                                        Les plaintes en provenance des Enfers sont en hausse partout dans le monde souterrain. Selon les données de Charon, le nombre d'âmes en attente aux portes du Styx a augmenté de 5 % en un an.
+                                    </p>
+                                    <p>
+                                        Éaque et Rhadamanthe ne désemplissent pas : pour une simple audition, il faut désormais patienter plusieurs semaines. Sisyphe et Tantale réclament une révision de leurs conditions de peine.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 3 (DROITE) -->
+                        <div class="spread-right p-5 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <!-- En-tête de page 3 -->
+                                <div class="flex items-center justify-between border-b-2 border-ink pb-1 mb-2 font-sans text-xs">
+                                    <span class="text-ink-muted italic">Suite du dossier</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-ink-muted text-[11px]">L'Écho de l'Olympe · Jeudi 17 décembre 2026</span>
+                                        <span class="font-bold text-sm">3</span>
+                                    </div>
+                                </div>
+
+                                <!-- Alignement avec la ligne localisation de la page 2 -->
+                                <div class="hidden lg:block h-4 mb-1"></div>
+
+                                <!-- Moitié droite du grand titre traversant -->
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.35rem] leading-[1.08] tracking-tight text-ink mb-4">
+                                    creuse le fossé avec l'Olympe
+                                </h2>
+
+                                <!-- Grande illustration + légende superposée + citation en exergue -->
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch mb-6">
+                                    <figure class="sm:col-span-8 relative border border-rule bg-paper-alt/40">
+                                        <img src="https://placehold.co/700x440/3A3531/F6F3EC?text=Mer+Egee+%26+Colonnes"
+                                             onerror="this.src='https://placehold.co/700x440/3A3531/F6F3EC?text=Illustration'"
+                                             alt="Colonnes antiques face à la mer"
+                                             class="w-full h-56 sm:h-64 object-cover block">
+                                        <figcaption class="sm:absolute sm:bottom-0 sm:left-0 sm:max-w-[62%] bg-ink/90 text-paper font-sans text-[11px] leading-snug p-2.5">
+                                            Alors que la situation semble se stabiliser en cette fin d'année, le nombre d'offrandes aux sanctuaires maritimes atteint un niveau record.
+                                        </figcaption>
+                                    </figure>
+
+                                    <aside class="sm:col-span-4 bg-paper-alt border-l-2 border-accent p-4 flex flex-col justify-center">
+                                        <blockquote class="font-display font-semibold text-base leading-snug text-ink italic">
+                                            « Le repli sur soi est compréhensible en période de tempête et il est plus difficile d'entrer en discussion. »
+                                        </blockquote>
+                                        <div class="mt-3 pt-2 border-t border-rule font-sans text-[11px] text-ink-muted leading-tight">
+                                            <strong class="text-ink">Oracle de Delphes</strong>, gardienne du sanctuaire d'Apollon.
+                                        </div>
+                                    </aside>
+                                </div>
+                            </div>
+
+                            <!-- Article secondaire bas de page 3 -->
+                            <div class="mt-auto pt-3 border-t-2 border-ink">
+                                <h3 class="font-display font-bold text-2xl leading-tight mb-2.5">
+                                    Plus d'offrandes aux temples, plus de faveurs des dieux
+                                </h3>
+                                <div class="cols-2 press-body space-y-2">
+                                    <p>
+                                        Dans les sanctuaires de l'Attique et du Péloponnèse, les cérémonies se succèdent à un rythme soutenu. Les familles espèrent obtenir la protection d'une divinité avant les voyages d'hiver.
+                                    </p>
+                                    <p>
+                                        « C'est l'essentiel des demandes », confirme le grand prêtre d'Éleusis. Depuis dix ans, le nombre de libations ne cesse de croître, porté par le retour des grandes fêtes saisonnières.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==============================================================
+                 NUMÉRO 11 — NOVEMBRE 2026 (EXEMPLE D'ARCHIVE)
+            =============================================================== -->
+            <article id="issue-11" class="journal-issue hidden space-y-8">
+                <div class="view-page1 border border-ink p-5 sm:p-8 lg:p-10 bg-paper">
+                    <header class="text-center py-4 rule-double-top rule-double-bottom mb-6">
+                        <div class="font-sans text-[11px] uppercase tracking-widest text-ink-muted mb-1">N° 11 — Novembre 2026</div>
+                        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-ink">L'Écho de l'Olympe</h1>
+                    </header>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div class="lg:col-span-8 space-y-3">
+                            <h2 class="font-display text-3xl font-bold">L'énigme de la Pythie : que cachent les vapeurs de Delphes ?</h2>
+                            <p class="press-body text-ink/90">Plongée dans les secrets du sanctuaire d'Apollon au cœur du mont Parnasse. (Modifiez ce numéro directement dans le code HTML.)</p>
+                        </div>
+                        <aside class="lg:col-span-4 border-l border-ink pl-6">
+                            <div class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent border-b border-ink pb-1 mb-2">Édito</div>
+                            <p class="press-body drop-cap">Les réponses des oracles ont souvent une double face : elles obligent chacun à réfléchir avant d'agir.</p>
+                        </aside>
+                    </div>
+                </div>
+                <div class="view-page23 hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 border border-ink bg-paper">
+                        <div class="spread-left p-6">
+                            <div class="font-sans text-xs font-bold mb-2">2 | Mythologie — Delphes</div>
+                            <h2 class="font-display text-3xl font-bold lg:text-right mb-3">Les secrets du Parnasse</h2>
+                            <p class="press-body drop-cap">Contenu de la page 2 du numéro 11 à compléter dans le HTML.</p>
+                        </div>
+                        <div class="spread-right p-6">
+                            <div class="font-sans text-xs font-bold text-right mb-2">L'Écho de l'Olympe | 3</div>
+                            <h2 class="font-display text-3xl font-bold mb-3">fascinent les cités grecques</h2>
+                            <p class="press-body">Contenu de la page 3 du numéro 11 à compléter dans le HTML.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ==================================================================
+             PAGE 3 : BRÈVES QUOTIDIENNES
+        =================================================================== -->
+        <section id="page-breves" class="app-page hidden space-y-6">
+            <div class="border-b border-ink pb-3 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                <div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink">Les Brèves</h1>
+                    <p class="font-sans text-xs text-ink-muted mt-1">
+                        Une brève minimum par jour sur les dieux, les héros et la vie antique.
+                    </p>
+                </div>
+
+                <!-- Filtres sobres par catégorie (modifiables directement en HTML) -->
+                <div class="flex flex-wrap gap-x-4 gap-y-2 font-sans text-xs font-medium">
+                    <button type="button" data-cat="all" class="cat-btn text-accent link-editorial">Toutes</button>
+                    <button type="button" data-cat="Dieux & Titans" class="cat-btn text-ink-muted hover:text-ink">Dieux &amp; Titans</button>
+                    <button type="button" data-cat="Héros" class="cat-btn text-ink-muted hover:text-ink">Héros</button>
+                    <button type="button" data-cat="Créatures" class="cat-btn text-ink-muted hover:text-ink">Créatures</button>
+                    <button type="button" data-cat="Cultes & Vie quotidienne" class="cat-btn text-ink-muted hover:text-ink">Cultes &amp; Vie quotidienne</button>
+                </div>
+            </div>
+
+            <!-- Liste chronologique des brèves -->
+            <div id="breves-list" class="divide-y divide-rule max-w-4xl">
+
+                <!-- POUR AJOUTER UNE BRÈVE, DUPLIQUEZ UN BLOC <article class="breve"> CI-DESSOUS -->
+
+                <article class="breve py-5" data-category="Créatures">
+                    <div class="font-sans text-xs text-ink-muted mb-1">
+                        <time class="font-semibold text-ink">16 décembre 2026</time> — <span class="text-accent">Créatures</span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold leading-snug mb-1.5">
+                        Le Minotaure aperçu en train de réorganiser le Labyrinthe
+                    </h2>
+                    <p class="press-body text-ink/90">
+                        Selon des marchands crétois de retour de Cnossos, plusieurs couloirs auraient été modifiés durant la nuit afin de dérouter les aventuriers munis de pelotes de laine.
+                    </p>
+                </article>
+
+                <article class="breve py-5" data-category="Dieux & Titans">
+                    <div class="font-sans text-xs text-ink-muted mb-1">
+                        <time class="font-semibold text-ink">15 décembre 2026</time> — <span class="text-accent">Dieux &amp; Titans</span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold leading-snug mb-1.5">
+                        Hermès bat un nouveau record de vitesse entre l'Olympe et Athènes
+                    </h2>
+                    <p class="press-body text-ink/90">
+                        Équipé de ses sandales ailées fraîchement lustrées, le messager des dieux aurait transmis pas moins de douze dépêches en une seule matinée.
+                    </p>
+                </article>
+
+                <article class="breve py-5" data-category="Héros">
+                    <div class="font-sans text-xs text-ink-muted mb-1">
+                        <time class="font-semibold text-ink">14 décembre 2026</time> — <span class="text-accent">Héros</span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold leading-snug mb-1.5">
+                        Ulysse aperçu près des côtes d'Ithaque selon un pêcheur local
+                    </h2>
+                    <p class="press-body text-ink/90">
+                        L'information reste à confirmer, mais les prétendants réunis au palais auraient soudainement raccourci leur banquet.
+                    </p>
+                </article>
+
+                <article class="breve py-5" data-category="Cultes & Vie quotidienne">
+                    <div class="font-sans text-xs text-ink-muted mb-1">
+                        <time class="font-semibold text-ink">13 décembre 2026</time> — <span class="text-accent">Cultes &amp; Vie quotidienne</span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold leading-snug mb-1.5">
+                        Récolte d'olives exceptionnelle sur les collines d'Attique
+                    </h2>
+                    <p class="press-body text-ink/90">
+                        Les amphores se remplissent à un rythme inédit cette année. Les habitants remercient Athéna pour cette saison généreuse.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             PAGE 4 : ARCHIVES
+        =================================================================== -->
+        <section id="page-archives" class="app-page hidden space-y-10">
+            <div class="border-b border-ink pb-3">
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink">Archives</h1>
+                <p class="font-sans text-xs text-ink-muted mt-1">
+                    Tous les anciens numéros du journal mensuel et les recueils de brèves.
+                </p>
+            </div>
+
+            <!-- Anciens numéros du journal -->
+            <div>
+                <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent border-b border-ink pb-1.5 mb-2">
+                    Journal mensuel
+                </h2>
+                <div class="divide-y divide-rule font-serif text-sm sm:text-base">
+                    <!-- POUR ARCHIVER UN NOUVEAU NUMÉRO, DUPLIQUEZ CETTE LIGNE -->
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                        <span class="sm:col-span-2 font-sans text-xs font-semibold text-ink-muted">Décembre 2026</span>
+                        <span class="sm:col-span-8 font-semibold">N°12 — Athènes sous tension : la querelle entre Poséidon et Athéna</span>
+                        <div class="sm:col-span-2 sm:text-right font-sans text-xs">
+                            <button type="button" onclick="openIssue('issue-12', 'page1')" class="link-editorial text-accent">Lire &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                        <span class="sm:col-span-2 font-sans text-xs font-semibold text-ink-muted">Novembre 2026</span>
+                        <span class="sm:col-span-8 font-semibold">N°11 — L'énigme de la Pythie : que cachent les vapeurs de Delphes ?</span>
+                        <div class="sm:col-span-2 sm:text-right font-sans text-xs">
+                            <button type="button" onclick="openIssue('issue-11', 'page1')" class="link-editorial text-accent">Lire &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mois de brèves -->
+            <div>
+                <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent border-b border-ink pb-1.5 mb-2">
+                    Cahiers de brèves
+                </h2>
+                <div class="divide-y divide-rule font-serif text-sm sm:text-base">
+                    <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-baseline">
+                        <span class="sm:col-span-2 font-sans text-xs font-semibold text-ink-muted">Décembre 2026</span>
+                        <span class="sm:col-span-8">4 brèves publiées (en cours)</span>
+                        <div class="sm:col-span-2 sm:text-right font-sans text-xs">
+                            <button type="button" onclick="navigateTo('breves')" class="link-editorial text-accent">Consulter &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         PIED DE PAGE SOBRE
+    ======================================================================= -->
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 mt-8 border-t border-ink font-sans text-xs text-ink-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+            <strong class="font-display text-ink text-sm">L'Écho de l'Olympe</strong> — Webzine indépendant de mythologie grecque.
+        </div>
+        <div>
+            Rédigé et maintenu directement en HTML.
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         SCRIPT MINIMALISTE : NAVIGATION, JOURNAL P1/2-3, FILTRES BRÈVES
+    ======================================================================= -->
+    <script>
+        (function () {
+            const pages = document.querySelectorAll('.app-page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+
+            // 1. Navigation entre les 4 pages (Accueil, Le Journal, Brèves, Archives)
+            window.navigateTo = function (pageName) {
+                pages.forEach(p => {
+                    p.classList.toggle('hidden', p.id !== 'page-' + pageName);
+                });
+                navBtns.forEach(btn => {
+                    const isActive = btn.getAttribute('data-page-target') === pageName;
+                    btn.classList.toggle('nav-active', isActive);
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navigateTo(btn.getAttribute('data-page-target'));
+                });
+            });
+
+            // 2. Gestion du Journal (Numéros + Page 1 / Double page 2-3)
+            const issueSelect = document.getElementById('issue-select');
+            const issues = document.querySelectorAll('.journal-issue');
+            const btnP1 = document.getElementById('btn-view-p1');
+            const btnP23 = document.getElementById('btn-view-p23');
+            let currentView = 'page1';
+
+            function renderJournal() {
+                const selectedId = issueSelect.value;
+                issues.forEach(issue => {
+                    const active = issue.id === selectedId;
+                    issue.classList.toggle('hidden', !active);
+                    if (active) {
+                        const p1 = issue.querySelector('.view-page1');
+                        const p23 = issue.querySelector('.view-page23');
+                        if (p1) p1.classList.toggle('hidden', currentView !== 'page1');
+                        if (p23) p23.classList.toggle('hidden', currentView !== 'page23');
+                    }
+                });
+
+                if (currentView === 'page1') {
+                    btnP1.className = 'pb-1 border-b-2 border-accent text-accent';
+                    btnP23.className = 'pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink';
+                } else {
+                    btnP23.className = 'pb-1 border-b-2 border-accent text-accent';
+                    btnP1.className = 'pb-1 border-b-2 border-transparent text-ink-muted hover:text-ink';
+                }
+            }
+
+            window.openIssue = function (issueId, view) {
+                issueSelect.value = issueId;
+                currentView = view || 'page1';
+                renderJournal();
+                navigateTo('journal');
+            };
+
+            issueSelect.addEventListener('change', () => {
+                currentView = 'page1';
+                renderJournal();
+            });
+            btnP1.addEventListener('click', () => {
+                currentView = 'page1';
+                renderJournal();
+            });
+            btnP23.addEventListener('click', () => {
+                currentView = 'page23';
+                renderJournal();
+            });
+
+            // 3. Filtrage des brèves par catégorie
+            const catBtns = document.querySelectorAll('.cat-btn');
+            const breves = document.querySelectorAll('.breve');
+
+            catBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-cat');
+                    catBtns.forEach(b => {
+                        b.className = 'cat-btn text-ink-muted hover:text-ink';
+                    });
+                    btn.className = 'cat-btn text-accent link-editorial';
+
+                    breves.forEach(item => {
+                        const match = cat === 'all' || item.getAttribute('data-category') === cat;
+                        item.classList.toggle('hidden', !match);
+                    });
+                });
+            });
+
+            renderJournal();
+        })();
+    </script>
+</body>
+</html>
