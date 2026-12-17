@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Écho de l'Olympe — Quotidien de Mythologie Grecque</title>
+
+    <!-- Typographies de presse : serif classique pour les titres, sans-serif lisible pour l'information -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS pour la mise en page fluide et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           CHARTE GRAPHIQUE QUOTIDIEN RÉGIONAL (SOBRE, NETTE, SANS ARTIFICE)
+        ===================================================================== */
+        :root {
+            --paper-white: #FFFFFF;
+            --paper-soft: #F7F7F7;
+            --ink-black: #111111;
+            --ink-muted: #525252;
+            --hairline: #D4D4D4;
+            --press-blue: #004B87;
+            --press-blue-dark: #003561;
+            --press-red: #B91C1C;
+        }
+
+        html, body {
+            background-color: var(--paper-white);
+            color: var(--ink-black);
+            font-family: 'Source Sans 3', Arial, sans-serif;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        .font-press-serif {
+            font-family: 'Newsreader', Georgia, serif;
+        }
+
+        .hairline {
+            border-color: var(--hairline);
+        }
+
+        .text-press-blue {
+            color: var(--press-blue);
+        }
+
+        .bg-press-blue {
+            background-color: var(--press-blue);
+        }
+
+        .bg-press-red {
+            background-color: var(--press-red);
+        }
+
+        /* Onglets de navigation horizontale */
+        .nav-tab {
+            padding: 0.7rem 1rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-black);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--press-blue);
+        }
+
+        .nav-tab.active {
+            color: var(--press-blue);
+            border-bottom-color: var(--press-blue);
+        }
+
+        /* Une seule page affichée à la fois */
+        .page-panel {
+            display: none;
+        }
+
+        .page-panel.active {
+            display: block;
+        }
+
+        /* Titres d'articles cliquables */
+        .press-link-card {
+            cursor: pointer;
+        }
+
+        .press-link-card:hover .press-headline {
+            color: var(--press-blue);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Boutons de filtre */
+        .cat-filter-btn {
+            padding: 0.35rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            background-color: var(--paper-white);
+            border: 1px solid var(--hairline);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-filter-btn:hover {
+            color: var(--press-blue);
+            border-color: var(--press-blue);
+        }
+
+        .cat-filter-btn.active {
+            background-color: var(--press-blue);
+            border-color: var(--press-blue);
+            color: #FFFFFF;
+        }
+
+        /* Éléments de la liste PDF */
+        .pdf-issue-btn {
+            width: 100%;
+            text-align: left;
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--hairline);
+            border-left: 4px solid transparent;
+            background-color: var(--paper-white);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .pdf-issue-btn:hover {
+            background-color: var(--paper-soft);
+        }
+
+        .pdf-issue-btn.active {
+            background-color: #EDF3F9;
+            border-left-color: var(--press-blue);
+        }
+
+        /* Mise en forme du texte d'un article complet */
+        .article-full-body p {
+            margin-bottom: 1.15rem;
+            font-size: 1.06rem;
+            line-height: 1.72;
+            color: #181818;
+        }
+
+        .article-lead-bold {
+            font-weight: 700;
+            font-size: 1.12rem;
+            line-height: 1.55;
+            color: var(--ink-black);
+            border-left: 3px solid var(--press-blue);
+            padding-left: 1rem;
+            margin: 1.25rem 0 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         EN-TÊTE DU QUOTIDIEN
+    ====================================================================== -->
+    <header class="bg-white border-b hairline">
+        <!-- Bandeau supérieur discret : date + statut du journal PDF -->
+        <div class="border-b hairline bg-[#F7F7F7]">
+            <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#525252]">
+                <div class="flex items-center gap-2">
+                    <!-- MODIFIER LA DATE DU JOUR ICI -->
+                    <span class="font-semibold text-[#111111]">Jeudi 17 décembre 2026</span>
+                    <span>·</span>
+                    <span>Édition web</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 bg-press-red rounded-full"></span>
+                    <!-- MODIFIER L'ANNONCE DU JOUR ICI -->
+                    <span class="font-medium text-[#111111]">Journal mensuel N°12 disponible en PDF</span>
+                    <button type="button" onclick="navigateTo('pdfs')" class="text-press-blue font-semibold hover:underline">
+                        Lire le PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Titre principal du journal -->
+        <div class="max-w-7xl mx-auto px-4 py-5 text-center">
+            <button type="button" onclick="navigateTo('home')" class="inline-block text-center">
+                <h1 class="font-press-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#111111]">
+                    L'Écho de l'Olympe
+                </h1>
+                <p class="mt-1 text-xs sm:text-sm uppercase tracking-widest text-[#525252] font-semibold">
+                    Quotidien d'informations sur la mythologie grecque
+                </p>
+            </button>
+        </div>
+
+        <!-- Barre de navigation entre les pages séparées -->
+        <nav class="border-t hairline bg-white" aria-label="Navigation principale">
+            <div class="max-w-7xl mx-auto px-4 flex items-center justify-start sm:justify-center overflow-x-auto">
+                <button type="button" class="nav-tab active" data-tab="home" onclick="navigateTo('home')">À la Une</button>
+                <button type="button" class="nav-tab" data-tab="articles" onclick="navigateTo('articles')">Articles</button>
+                <button type="button" class="nav-tab" data-tab="briefs" onclick="navigateTo('briefs')">Brèves</button>
+                <button type="button" class="nav-tab" data-tab="pdfs" onclick="navigateTo('pdfs')">Documents PDF</button>
+                <button type="button" class="nav-tab" data-tab="categories" onclick="navigateTo('categories')">Catégories</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         ZONE PRINCIPALE : UNE SEULE PAGE ('home', 'article', 'articles',
+         'briefs', 'pdfs', 'categories') EST AFFICHÉE À LA FOIS.
+    ====================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- =================================================================
+             1. VUE 'home' : À LA UNE
+             Grand article à gauche + EN CE MOMENT & Les Dernières Brèves à droite
+             + grille d'articles en bas
+        ================================================================== -->
+        <section id="view-home" class="page-panel active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- GAUCHE : GRAND ARTICLE DE UNE -->
+                <div class="lg:col-span-8">
+                    <article class="press-link-card pb-7 border-b hairline" onclick="openArticleById('refonte-site')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-press-red text-white text-[11px] font-bold uppercase tracking-wider px-2 py-0.5">
+                                À la Une
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-press-blue">
+                                La vie du site
+                            </span>
+                        </div>
+
+                        <h2 class="press-headline font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-4">
+                            Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées
+                        </h2>
+
+                        <figure class="mb-4">
+                            <!-- REMPLACER L'IMAGE CI-DESSOUS PAR VOTRE PHOTO DE COLONNE GRECQUE -->
+                            <img
+                                src="https://placehold.co/960x500/F7F7F7/004B87?text=Colonne+grecque+%E2%80%94+L'Echo+de+l'Olympe"
+                                onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=Colonne+grecque'"
+                                alt="Vue sur une colonne grecque antique"
+                                class="w-full h-auto object-cover border hairline"
+                            >
+                            <figcaption class="text-xs text-[#525252] mt-1.5">
+                                Vue sur une colonne grecque antique — repère architectural pour cette refonte éditoriale.
+                            </figcaption>
+                        </figure>
+
+                        <p class="font-bold text-base sm:text-lg text-[#111111] leading-snug mb-2">
+                            Le développeur de L’Écho de l’Olympe a décidé de modifier l’organisation du site afin de proposer des pages bien distinctes, un style de journal sobre et un espace dédié aux documents PDF.
+                        </p>
+
+                        <div class="text-xs text-[#525252]">
+                            Publié le <time>17 décembre 2026</time> · Par la rédaction
+                        </div>
+                    </article>
+                </div>
+
+                <!-- DROITE : EN CE MOMENT + LES DERNIÈRES BRÈVES -->
+                <aside class="lg:col-span-4 space-y-6">
+
+                    <!-- Encadré EN CE MOMENT -->
+                    <div class="bg-[#F7F7F7] border hairline p-5">
+                        <div class="flex items-center gap-2 border-b hairline pb-2 mb-3">
+                            <span class="inline-block w-2.5 h-2.5 bg-press-red rounded-full"></span>
+                            <h2 class="text-sm font-bold uppercase tracking-wider text-[#111111]">
+                                En ce moment
+                            </h2>
+                        </div>
+                        <!-- MODIFIER LES ANNONCES DE LA UNE ICI -->
+                        <ul class="space-y-2.5 text-sm text-[#111111]">
+                            <li>
+                                <span class="font-bold text-press-blue">•</span>
+                                <strong>Le journal du mois est sorti :</strong> l'édition PDF N°12 est en ligne.
+                                <button type="button" onclick="navigateTo('pdfs')" class="text-press-blue font-semibold hover:underline">Voir</button>
+                            </li>
+                            <li>
+                                <span class="font-bold text-press-blue">•</span>
+                                <strong>Brèves quotidiennes :</strong> nouvelle brève du jour publiée dans la rubrique Brèves.
+                            </li>
+                            <li>
+                                <span class="font-bold text-press-blue">•</span>
+                                <strong>À la rédaction :</strong> les rubriques sont désormais réparties sur quatre catégories claires.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Colonne LES DERNIÈRES BRÈVES -->
+                    <div class="border hairline bg-white">
+                        <div class="bg-[#F7F7F7] border-b hairline px-4 py-3 flex items-center justify-between">
+                            <h2 class="text-sm font-bold uppercase tracking-wider text-[#111111]">
+                                Les dernières brèves
+                            </h2>
+                            <button type="button" onclick="navigateTo('briefs')" class="text-xs font-semibold text-press-blue hover:underline">
+                                Toutes les brèves
+                            </button>
+                        </div>
+
+                        <ul class="divide-y hairline px-4">
+                            <!-- POUR AJOUTER UNE BRÈVE DANS LA COLONNE DE DROITE, DUPLIQUER UN <li> -->
+                            <li class="py-3">
+                                <span class="text-[11px] font-bold uppercase text-press-blue block">17 déc. · La vie du site</span>
+                                <button type="button" onclick="navigateTo('briefs')" class="text-left text-sm font-semibold text-[#111111] hover:text-[#004B87] hover:underline">
+                                    L'onglet Documents PDF intègre désormais un lecteur direct dans la page
+                                </button>
+                            </li>
+                            <li class="py-3">
+                                <span class="text-[11px] font-bold uppercase text-press-blue block">17 déc. · La vie de la Rédac’</span>
+                                <button type="button" onclick="navigateTo('briefs')" class="text-left text-sm font-semibold text-[#111111] hover:text-[#004B87] hover:underline">
+                                    Café renversé sur le brouillon du dossier d'Athéna : tout a été sauvé
+                                </button>
+                            </li>
+                            <li class="py-3">
+                                <span class="text-[11px] font-bold uppercase text-press-blue block">16 déc. · Dieux &amp; Immortels</span>
+                                <button type="button" onclick="navigateTo('briefs')" class="text-left text-sm font-semibold text-[#111111] hover:text-[#004B87] hover:underline">
+                                    Sur l'Olympe, Hermès réclame de nouvelles sandales pour l'hiver
+                                </button>
+                            </li>
+                            <li class="py-3">
+                                <span class="text-[11px] font-bold uppercase text-press-blue block">15 déc. · Portraits</span>
+                                <button type="button" onclick="navigateTo('briefs')" class="text-left text-sm font-semibold text-[#111111] hover:text-[#004B87] hover:underline">
+                                    Qui était Pénélope ? Retour sur un portrait publié cette semaine
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                </aside>
+            </div>
+
+            <!-- BAS DE PAGE DE LA UNE : GRILLE D'ARTICLES PAR CATÉGORIE -->
+            <section class="mt-10 pt-8 border-t-2 border-[#111111]">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-press-serif text-2xl font-bold text-[#111111]">À lire dans le journal</h2>
+                    <button type="button" onclick="navigateTo('articles')" class="text-sm font-semibold text-press-blue hover:underline">
+                        Voir tous les articles →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Carte 1 : Dieux & Immortels -->
+                    <article class="press-link-card border hairline p-4 bg-white flex flex-col" onclick="openArticleById('athena-olivier')">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue mb-1.5">Dieux &amp; Immortels</span>
+                        <img
+                            src="https://placehold.co/600x340/F7F7F7/004B87?text=Dieux+%26+Immortels"
+                            onerror="this.src='https://placehold.co/600x340/F7F7F7/111111?text=Dieux'"
+                            alt="Dieux et Immortels"
+                            class="w-full h-40 object-cover border hairline mb-3"
+                        >
+                        <h3 class="press-headline font-press-serif text-lg font-bold text-[#111111] leading-snug mb-2">
+                            Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-3">
+                            Face aux flots salés de Poséidon, le don d'Athéna a convaincu les habitants de l'Attique.
+                        </p>
+                        <span class="text-xs text-[#525252] mt-auto">15 décembre 2026</span>
+                    </article>
+
+                    <!-- Carte 2 : Portraits -->
+                    <article class="press-link-card border hairline p-4 bg-white flex flex-col" onclick="openArticleById('portrait-penelope')">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue mb-1.5">Portraits</span>
+                        <img
+                            src="https://placehold.co/600x340/F7F7F7/004B87?text=Portrait+%E2%80%94+Penelope"
+                            onerror="this.src='https://placehold.co/600x340/F7F7F7/111111?text=Portraits'"
+                            alt="Portrait de Pénélope"
+                            class="w-full h-40 object-cover border hairline mb-3"
+                        >
+                        <h3 class="press-headline font-press-serif text-lg font-bold text-[#111111] leading-snug mb-2">
+                            Portrait : Pénélope, la patience stratégique d’Ithaque
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-3">
+                            Derrière le métier à tisser, une figure lucide qui a tenu tête aux prétendants pendant vingt ans.
+                        </p>
+                        <span class="text-xs text-[#525252] mt-auto">13 décembre 2026</span>
+                    </article>
+
+                    <!-- Carte 3 : La vie de la Rédac’ -->
+                    <article class="press-link-card border hairline p-4 bg-white flex flex-col" onclick="openArticleById('vie-redac-dossiers')">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue mb-1.5">La vie de la Rédac’</span>
+                        <img
+                            src="https://placehold.co/600x340/F7F7F7/004B87?text=La+vie+de+la+Redac"
+                            onerror="this.src='https://placehold.co/600x340/F7F7F7/111111?text=La+vie+de+la+Redac'"
+                            alt="La vie de la Rédac"
+                            class="w-full h-40 object-cover border hairline mb-3"
+                        >
+                        <h3 class="press-headline font-press-serif text-lg font-bold text-[#111111] leading-snug mb-2">
+                            À la rédaction : nos débats interminables sur l’orthographe des noms grecs
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-3">
+                            Faut-il écrire Héraclès ou Hercule ? Petite chronique anecdotique de nos réunions de bouclage.
+                        </p>
+                        <span class="text-xs text-[#525252] mt-auto">10 décembre 2026</span>
+                    </article>
+
+                </div>
+            </section>
+        </section>
+
+        <!-- =================================================================
+             2. VUE 'article' : LECTURE D'UN ARTICLE COMPLET
+             Contient le fil d'Ariane, rubrique, date, photo, chapô en gras,
+             texte complet et bloc À lire aussi.
+        ================================================================== -->
+        <section id="view-article" class="page-panel">
+            <div id="article-stage" class="max-w-4xl mx-auto"></div>
+
+            <!-- =============================================================
+                 RÉSERVOIR DES ARTICLES COMPLETS EN HTML (MASQUÉ)
+                 Pour ajouter un article : dupliquez un bloc <article data-id="...">
+                 avec une des 4 catégories exactes :
+                 - 'Dieux & Immortels'
+                 - 'Portraits'
+                 - 'La vie de la Rédac’'
+                 - 'La vie du site'
+            ============================================================== -->
+            <div id="article-store" class="hidden">
+
+                <!-- ARTICLE : LA VIE DU SITE (REFONTE) -->
+                <article data-id="refonte-site" data-category="La vie du site" data-date="17 décembre 2026" data-author="La rédaction">
+                    <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
+                        <button type="button" onclick="navigateTo('home')" class="text-press-blue hover:underline">À la Une</button>
+                        <span class="mx-1.5">/</span>
+                        <button type="button" onclick="openCategoryArticles('La vie du site')" class="text-press-blue hover:underline">La vie du site</button>
+                        <span class="mx-1.5">/</span>
+                        <span class="text-[#111111] font-medium">Article</span>
+                    </nav>
+
+                    <button type="button" onclick="navigateTo('home')" class="text-sm font-semibold text-press-blue hover:underline inline-block mb-5">
+                        ← Retour à la Une
+                    </button>
+
+                    <div class="mb-2">
+                        <span class="inline-block bg-press-blue text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1">
+                            La vie du site
+                        </span>
+                    </div>
+
+                    <h1 class="font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-3">
+                        Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées
+                    </h1>
+
+                    <div class="text-sm text-[#525252] pb-4 border-b hairline mb-6">
+                        Publié le <strong class="text-[#111111]">17 décembre 2026</strong> · Par <strong class="text-[#111111]">La rédaction</strong>
+                    </div>
+
+                    <figure class="mb-6">
+                        <img
+                            src="https://placehold.co/960x500/F7F7F7/004B87?text=Colonne+grecque+%E2%80%94+L'Echo+de+l'Olympe"
+                            onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=Colonne+grecque'"
+                            alt="Vue sur une colonne grecque antique"
+                            class="w-full h-auto border hairline"
+                        >
+                        <figcaption class="text-xs text-[#525252] mt-2">
+                            Vue sur une colonne grecque antique — symbole des fondations de cette nouvelle organisation du site.
+                        </figcaption>
+                    </figure>
+
+                    <p class="article-lead-bold">
+                        Le développeur de L’Écho de l’Olympe a décidé de refondre l’organisation du site pour offrir des pages séparées, une lecture plus claire façon quotidien régional et un espace dédié aux documents PDF.
+                    </p>
+
+                    <div class="article-full-body">
+                        <p>
+                            Sur les hauteurs calcaires de la Grèce antique, les bâtisseurs taillaient la pierre avec l’idée qu’une colonne bien posée pouvait traverser les siècles sans vaciller. Aujourd’hui, c’est dans l’atelier numérique de <em>L’Écho de l’Olympe</em> qu’une décision similaire vient d’être prise : le développeur du site a choisi de revoir l’architecture des pages pour offrir une lecture plus claire, plus posée et plus fidèle à l’esprit d’un véritable journal.
+                        </p>
+
+                        <div class="bg-[#F7F7F7] border-l-4 border-[#004B87] p-4 my-6">
+                            <p class="font-bold text-sm uppercase tracking-wider text-press-blue !mb-1">Un chantier mené à la main</p>
+                            <p class="text-sm text-[#111111] !mb-0">
+                                Derrière chaque page, le développeur écrit et classe les textes directement dans le code HTML, sans automatisme superflu. Une façon de garder la main sur le rythme du site, entre brèves quotidiennes et numéros mensuels.
+                            </p>
+                        </div>
+
+                        <p>
+                            Pendant longtemps, les lecteurs ont dû composer avec une mise en page trop dense, où tout semblait se bousculer dans un même espace. Comme un sanctuaire où les ex-voto s’accumuleraient sans ordre, l’ensemble risquait d’égarer le regard au lieu de l’accompagner. En décidant de modifier le site, son créateur a voulu redonner à chaque rubrique sa place exacte : une Une numérique qui annonce d’un coup d’œil ce qui se prépare ou vient de paraître, des articles sur des pages séparées, des brèves quotidiennes et un espace Documents PDF.
+                        </p>
+
+                        <p>
+                            Ce changement ne tient pas seulement à la disposition des blocs sur l’écran. Il traduit aussi une volonté de sobriété : moins d’artifices visuels, des lignes nettes, une typographie lisible et un rythme pensé pour celles et ceux qui aiment prendre le temps de lire. À l’image d’un chantier que l’on reprend pour consolider les fondations, cette refonte marque une nouvelle étape pour le webzine. Les textes restent écrits et classés à la main dans le code, mais l’écrin se veut désormais plus sobre, plus respirable et prêt à accueillir les prochains numéros.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t-2 border-[#111111]">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#111111] mb-4">À lire aussi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="openArticleById('athena-olivier')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Dieux &amp; Immortels</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes</span>
+                            </button>
+                            <button type="button" onclick="openArticleById('portrait-penelope')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Portraits</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Portrait : Pénélope, la patience stratégique d’Ithaque</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE : DIEUX & IMMORTELS -->
+                <article data-id="athena-olivier" data-category="Dieux & Immortels" data-date="15 décembre 2026" data-author="La rédaction">
+                    <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
+                        <button type="button" onclick="navigateTo('home')" class="text-press-blue hover:underline">À la Une</button>
+                        <span class="mx-1.5">/</span>
+                        <button type="button" onclick="openCategoryArticles('Dieux & Immortels')" class="text-press-blue hover:underline">Dieux &amp; Immortels</button>
+                        <span class="mx-1.5">/</span>
+                        <span class="text-[#111111] font-medium">Article</span>
+                    </nav>
+
+                    <button type="button" onclick="navigateTo('home')" class="text-sm font-semibold text-press-blue hover:underline inline-block mb-5">
+                        ← Retour à la Une
+                    </button>
+
+                    <div class="mb-2">
+                        <span class="inline-block bg-press-blue text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1">
+                            Dieux &amp; Immortels
+                        </span>
+                    </div>
+
+                    <h1 class="font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-3">
+                        Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes
+                    </h1>
+
+                    <div class="text-sm text-[#525252] pb-4 border-b hairline mb-6">
+                        Publié le <strong class="text-[#111111]">15 décembre 2026</strong> · Par <strong class="text-[#111111]">La rédaction</strong>
+                    </div>
+
+                    <figure class="mb-6">
+                        <img
+                            src="https://placehold.co/960x500/F7F7F7/004B87?text=Dieux+%26+Immortels"
+                            onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=Dieux'"
+                            alt="Dieux et Immortels"
+                            class="w-full h-auto border hairline"
+                        >
+                        <figcaption class="text-xs text-[#525252] mt-2">
+                            La dispute mythique entre Athéna et Poséidon pour donner son nom à la cité d'Athènes.
+                        </figcaption>
+                    </figure>
+
+                    <p class="article-lead-bold">
+                        Pour désigner la divinité protectrice de la cité, Athéna et Poséidon offrirent chacun un présent sur l'Acropole. L'arbre d'Athéna s'imposa durablement.
+                    </p>
+
+                    <div class="article-full-body">
+                        <p>
+                            Dans le récit mythologique, Poséidon frappa le rocher de son trident pour faire jaillir une source d'eau — ou d'eau salée selon les versions — tandis qu'Athéna fit pousser un olivier, arbre nourricier offrant bois, huile, lumière et nourriture.
+                        </p>
+                        <p>
+                            Ce choix fondateur illustre la place centrale de l'agriculture et de la sagesse pratique dans la tradition grecque, où l'utilité durable pèse autant que la démonstration de force.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t-2 border-[#111111]">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#111111] mb-4">À lire aussi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="openArticleById('refonte-site')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">La vie du site</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées</span>
+                            </button>
+                            <button type="button" onclick="openArticleById('vie-redac-dossiers')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">La vie de la Rédac’</span>
+                                <span class="font-press-serif font-bold text-[#111111]">À la rédaction : nos débats interminables sur l’orthographe des noms grecs</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE : PORTRAITS -->
+                <article data-id="portrait-penelope" data-category="Portraits" data-date="13 décembre 2026" data-author="La rédaction">
+                    <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
+                        <button type="button" onclick="navigateTo('home')" class="text-press-blue hover:underline">À la Une</button>
+                        <span class="mx-1.5">/</span>
+                        <button type="button" onclick="openCategoryArticles('Portraits')" class="text-press-blue hover:underline">Portraits</button>
+                        <span class="mx-1.5">/</span>
+                        <span class="text-[#111111] font-medium">Article</span>
+                    </nav>
+
+                    <button type="button" onclick="navigateTo('home')" class="text-sm font-semibold text-press-blue hover:underline inline-block mb-5">
+                        ← Retour à la Une
+                    </button>
+
+                    <div class="mb-2">
+                        <span class="inline-block bg-press-blue text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1">
+                            Portraits
+                        </span>
+                    </div>
+
+                    <h1 class="font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-3">
+                        Portrait : Pénélope, la patience stratégique d’Ithaque
+                    </h1>
+
+                    <div class="text-sm text-[#525252] pb-4 border-b hairline mb-6">
+                        Publié le <strong class="text-[#111111]">13 décembre 2026</strong> · Par <strong class="text-[#111111]">La rédaction</strong>
+                    </div>
+
+                    <figure class="mb-6">
+                        <img
+                            src="https://placehold.co/960x500/F7F7F7/004B87?text=Portrait+%E2%80%94+Penelope"
+                            onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=Portraits'"
+                            alt="Portrait de Pénélope"
+                            class="w-full h-auto border hairline"
+                        >
+                        <figcaption class="text-xs text-[#525252] mt-2">
+                            Portrait mythologique : Pénélope, reine d'Ithaque, face aux prétendants.
+                        </figcaption>
+                    </figure>
+
+                    <p class="article-lead-bold">
+                        Souvent résumée à l'attente, Pénélope est d'abord une stratège patiente qui gagne du temps grâce à la ruse du linceul tissé le jour et défait la nuit.
+                    </p>
+
+                    <div class="article-full-body">
+                        <p>
+                            Dans l'<em>Odyssée</em>, Pénélope fait preuve d'une maîtrise remarquable dans un palais envahi par les prétendants. En promettant de choisir un nouvel époux une fois l'ouvrage achevé, elle retarde l'échéance pendant trois années.
+                        </p>
+                        <p>
+                            Sa clairvoyance et sa fidélité font d'elle l'un des personnages féminins les plus nuancés de la mythologie grecque.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t-2 border-[#111111]">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#111111] mb-4">À lire aussi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="openArticleById('refonte-site')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">La vie du site</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées</span>
+                            </button>
+                            <button type="button" onclick="openArticleById('athena-olivier')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Dieux &amp; Immortels</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE : LA VIE DE LA RÉDAC’ -->
+                <article data-id="vie-redac-dossiers" data-category="La vie de la Rédac’" data-date="10 décembre 2026" data-author="La rédaction">
+                    <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
+                        <button type="button" onclick="navigateTo('home')" class="text-press-blue hover:underline">À la Une</button>
+                        <span class="mx-1.5">/</span>
+                        <button type="button" onclick="openCategoryArticles('La vie de la Rédac’')" class="text-press-blue hover:underline">La vie de la Rédac’</button>
+                        <span class="mx-1.5">/</span>
+                        <span class="text-[#111111] font-medium">Article</span>
+                    </nav>
+
+                    <button type="button" onclick="navigateTo('home')" class="text-sm font-semibold text-press-blue hover:underline inline-block mb-5">
+                        ← Retour à la Une
+                    </button>
+
+                    <div class="mb-2">
+                        <span class="inline-block bg-press-blue text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1">
+                            La vie de la Rédac’
+                        </span>
+                    </div>
+
+                    <h1 class="font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-3">
+                        À la rédaction : nos débats interminables sur l’orthographe des noms grecs
+                    </h1>
+
+                    <div class="text-sm text-[#525252] pb-4 border-b hairline mb-6">
+                        Publié le <strong class="text-[#111111]">10 décembre 2026</strong> · Par <strong class="text-[#111111]">La rédaction</strong>
+                    </div>
+
+                    <figure class="mb-6">
+                        <img
+                            src="https://placehold.co/960x500/F7F7F7/004B87?text=La+vie+de+la+Redac"
+                            onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=La+vie+de+la+Redac'"
+                            alt="La vie de la Rédac"
+                            class="w-full h-auto border hairline"
+                        >
+                        <figcaption class="text-xs text-[#525252] mt-2">
+                            Anecdotes de la rédaction : notes, dictionnaires et relectures avant chaque bouclage.
+                        </figcaption>
+                    </figure>
+
+                    <p class="article-lead-bold">
+                        Chaque semaine à la rédaction, une même question revient autour de la table : faut-il privilégier la transcription grecque ou l'usage latin courant ?
+                    </p>
+
+                    <div class="article-full-body">
+                        <p>
+                            Entre Héraclès et Hercule, ou encore Ulysse et Odysseus, nos relectures donnent lieu à des discussions animées. À la rédaction, nous cherchons avant tout la clarté pour le lecteur tout en respectant la tradition de la mythologie grecque.
+                        </p>
+                        <p>
+                            C'est aussi cela, la vie du journal : des petites habitudes de bureau, des post-it sur les dossiers et le plaisir de préparer chaque texte avec soin.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t-2 border-[#111111]">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#111111] mb-4">À lire aussi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="openArticleById('refonte-site')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">La vie du site</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées</span>
+                            </button>
+                            <button type="button" onclick="openArticleById('portrait-penelope')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Portraits</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Portrait : Pénélope, la patience stratégique d’Ithaque</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. VUE 'articles' : TOUS LES ARTICLES FILTRABLES PAR CATÉGORIE
+        ================================================================== -->
+        <section id="view-articles" class="page-panel">
+            <div class="border-b-2 border-[#111111] pb-3 mb-6">
+                <h2 class="font-press-serif text-2xl sm:text-3xl font-bold text-[#111111]">Tous les articles</h2>
+                <p class="text-sm text-[#525252] mt-1">Filtrez les articles par catégorie.</p>
+            </div>
+
+            <!-- Filtres exacts des articles -->
+            <div class="flex flex-wrap gap-2 mb-7" id="articles-filter-bar">
+                <button type="button" class="cat-filter-btn active" data-filter="Tous" onclick="filterArticles('Tous')">Tous</button>
+                <button type="button" class="cat-filter-btn" data-filter="Dieux & Immortels" onclick="filterArticles('Dieux & Immortels')">Dieux &amp; Immortels</button>
+                <button type="button" class="cat-filter-btn" data-filter="Portraits" onclick="filterArticles('Portraits')">Portraits</button>
+                <button type="button" class="cat-filter-btn" data-filter="La vie de la Rédac’" onclick="filterArticles('La vie de la Rédac’')">La vie de la Rédac’</button>
+                <button type="button" class="cat-filter-btn" data-filter="La vie du site" onclick="filterArticles('La vie du site')">La vie du site</button>
+            </div>
+
+            <!-- Liste des articles (dupliquer un <article class="article-entry"> pour en ajouter) -->
+            <div class="divide-y hairline border-t border-b hairline" id="articles-catalog">
+
+                <article class="article-entry press-link-card py-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center" data-category="La vie du site" onclick="openArticleById('refonte-site')">
+                    <div class="md:col-span-4">
+                        <img src="https://placehold.co/600x340/F7F7F7/004B87?text=Colonne+grecque" alt="Colonne grecque" class="w-full h-44 object-cover border hairline">
+                    </div>
+                    <div class="md:col-span-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue">La vie du site</span>
+                        <h3 class="press-headline font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">
+                            Refonte du site : le développeur réorganise L’Écho de l’Olympe en pages séparées
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-2">
+                            Une organisation par pages séparées, un style de journal sobre et un espace dédié aux documents PDF.
+                        </p>
+                        <span class="text-xs text-[#525252]">17 décembre 2026 · La rédaction</span>
+                    </div>
+                </article>
+
+                <article class="article-entry press-link-card py-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center" data-category="Dieux & Immortels" onclick="openArticleById('athena-olivier')">
+                    <div class="md:col-span-4">
+                        <img src="https://placehold.co/600x340/F7F7F7/004B87?text=Dieux+%26+Immortels" alt="Dieux et Immortels" class="w-full h-44 object-cover border hairline">
+                    </div>
+                    <div class="md:col-span-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Dieux &amp; Immortels</span>
+                        <h3 class="press-headline font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">
+                            Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-2">
+                            Face aux flots salés de Poséidon, le don d'Athéna a convaincu les habitants de l'Attique.
+                        </p>
+                        <span class="text-xs text-[#525252]">15 décembre 2026 · La rédaction</span>
+                    </div>
+                </article>
+
+                <article class="article-entry press-link-card py-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center" data-category="Portraits" onclick="openArticleById('portrait-penelope')">
+                    <div class="md:col-span-4">
+                        <img src="https://placehold.co/600x340/F7F7F7/004B87?text=Portrait+%E2%80%94+Penelope" alt="Portrait de Pénélope" class="w-full h-44 object-cover border hairline">
+                    </div>
+                    <div class="md:col-span-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Portraits</span>
+                        <h3 class="press-headline font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">
+                            Portrait : Pénélope, la patience stratégique d’Ithaque
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-2">
+                            Derrière le métier à tisser, une figure lucide qui a tenu tête aux prétendants pendant vingt ans.
+                        </p>
+                        <span class="text-xs text-[#525252]">13 décembre 2026 · La rédaction</span>
+                    </div>
+                </article>
+
+                <article class="article-entry press-link-card py-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center" data-category="La vie de la Rédac’" onclick="openArticleById('vie-redac-dossiers')">
+                    <div class="md:col-span-4">
+                        <img src="https://placehold.co/600x340/F7F7F7/004B87?text=La+vie+de+la+Redac" alt="La vie de la Rédac" class="w-full h-44 object-cover border hairline">
+                    </div>
+                    <div class="md:col-span-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-press-blue">La vie de la Rédac’</span>
+                        <h3 class="press-headline font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">
+                            À la rédaction : nos débats interminables sur l’orthographe des noms grecs
+                        </h3>
+                        <p class="text-sm text-[#525252] mb-2">
+                            Faut-il écrire Héraclès ou Hercule ? Petite chronique anecdotique de nos réunions de bouclage.
+                        </p>
+                        <span class="text-xs text-[#525252]">10 décembre 2026 · La rédaction</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. VUE 'briefs' : TOUTES LES BRÈVES QUOTIDIENNES FILTRABLES
+        ================================================================== -->
+        <section id="view-briefs" class="page-panel">
+            <div class="border-b-2 border-[#111111] pb-3 mb-6">
+                <h2 class="font-press-serif text-2xl sm:text-3xl font-bold text-[#111111]">Brèves quotidiennes</h2>
+                <p class="text-sm text-[#525252] mt-1">
+                    Minimum une brève par jour. Pour en ajouter une, copiez un bloc &lt;article class="brief-entry"&gt; dans ce fichier HTML.
+                </p>
+            </div>
+
+            <!-- Filtres exacts des brèves -->
+            <div class="flex flex-wrap gap-2 mb-7" id="briefs-filter-bar">
+                <button type="button" class="cat-filter-btn active" data-filter="Tous" onclick="filterBriefs('Tous')">Tous</button>
+                <button type="button" class="cat-filter-btn" data-filter="Dieux & Immortels" onclick="filterBriefs('Dieux & Immortels')">Dieux &amp; Immortels</button>
+                <button type="button" class="cat-filter-btn" data-filter="Portraits" onclick="filterBriefs('Portraits')">Portraits</button>
+                <button type="button" class="cat-filter-btn" data-filter="La vie de la Rédac’" onclick="filterBriefs('La vie de la Rédac’')">La vie de la Rédac’</button>
+                <button type="button" class="cat-filter-btn" data-filter="La vie du site" onclick="filterBriefs('La vie du site')">La vie du site</button>
+            </div>
+
+            <div class="divide-y hairline border-t border-b hairline" id="briefs-catalog">
+
+                <!-- BRÈVE 1 : LA VIE DU SITE -->
+                <article class="brief-entry py-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6" data-category="La vie du site">
+                    <div class="sm:w-44 shrink-0 text-xs text-[#525252]">
+                        <span class="font-bold text-[#111111] block">17 déc. 2026</span>
+                        <span class="font-bold uppercase text-press-blue">La vie du site</span>
+                    </div>
+                    <div>
+                        <h3 class="font-press-serif text-lg font-bold text-[#111111] mb-1">
+                            L'onglet Documents PDF intègre désormais un lecteur direct dans la page
+                        </h3>
+                        <p class="text-sm text-[#525252]">
+                            Chaque numéro mensuel ajouté dans le code HTML peut être consulté directement ou ouvert dans un nouvel onglet.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- BRÈVE 2 : LA VIE DE LA RÉDAC’ -->
+                <article class="brief-entry py-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6" data-category="La vie de la Rédac’">
+                    <div class="sm:w-44 shrink-0 text-xs text-[#525252]">
+                        <span class="font-bold text-[#111111] block">17 déc. 2026</span>
+                        <span class="font-bold uppercase text-press-blue">La vie de la Rédac’</span>
+                    </div>
+                    <div>
+                        <h3 class="font-press-serif text-lg font-bold text-[#111111] mb-1">
+                            Café renversé sur le brouillon du dossier d'Athéna : tout a été sauvé
+                        </h3>
+                        <p class="text-sm text-[#525252]">
+                            Plus de peur que de mal ce matin à la rédaction : seules quelques notes marginales ont pris une teinte noisette.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- BRÈVE 3 : DIEUX & IMMORTELS -->
+                <article class="brief-entry py-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6" data-category="Dieux & Immortels">
+                    <div class="sm:w-44 shrink-0 text-xs text-[#525252]">
+                        <span class="font-bold text-[#111111] block">16 déc. 2026</span>
+                        <span class="font-bold uppercase text-press-blue">Dieux &amp; Immortels</span>
+                    </div>
+                    <div>
+                        <h3 class="font-press-serif text-lg font-bold text-[#111111] mb-1">
+                            Sur l'Olympe, Hermès réclame de nouvelles sandales pour l'hiver
+                        </h3>
+                        <p class="text-sm text-[#525252]">
+                            Le messager des dieux assure que les courants d'air d'altitude exigent une meilleure adhérence.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- BRÈVE 4 : PORTRAITS -->
+                <article class="brief-entry py-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6" data-category="Portraits">
+                    <div class="sm:w-44 shrink-0 text-xs text-[#525252]">
+                        <span class="font-bold text-[#111111] block">15 déc. 2026</span>
+                        <span class="font-bold uppercase text-press-blue">Portraits</span>
+                    </div>
+                    <div>
+                        <h3 class="font-press-serif text-lg font-bold text-[#111111] mb-1">
+                            Qui était Pénélope ? Retour sur un portrait publié cette semaine
+                        </h3>
+                        <p class="text-sm text-[#525252]">
+                            Notre rubrique Portraits s'intéresse ponctuellement aux figures marquantes de la mythologie grecque.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. VUE 'pdfs' : DOCUMENTS PDF (LISTE À GAUCHE + LECTEUR À DROITE)
+        ================================================================== -->
+        <section id="view-pdfs" class="page-panel">
+            <div class="border-b-2 border-[#111111] pb-3 mb-6">
+                <h2 class="font-press-serif text-2xl sm:text-3xl font-bold text-[#111111]">Documents PDF</h2>
+                <p class="text-sm text-[#525252] mt-1">
+                    Placez vos fichiers PDF dans un dossier <code class="bg-[#F7F7F7] px-1.5 py-0.5 border hairline text-xs">pdf/</code> puis ajoutez un bouton dans la liste ci-dessous.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- GAUCHE : Liste des numéros PDF -->
+                <div class="lg:col-span-4 border hairline bg-white">
+                    <div class="bg-[#F7F7F7] border-b hairline px-4 py-3">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#111111]">
+                            Numéros et documents PDF
+                        </h3>
+                    </div>
+
+                    <div id="pdf-issue-list">
+                        <!-- POUR AJOUTER UN PDF : DUPLIQUER CE BOUTON ET MODIFIER data-pdf, data-title, data-meta -->
+                        <button
+                            type="button"
+                            class="pdf-issue-btn active"
+                            data-pdf="pdf/journal-mensuel-12-decembre-2026.pdf"
+                            data-title="Journal mensuel N°12 — Décembre 2026"
+                            data-meta="Décembre 2026 · pdf/journal-mensuel-12-decembre-2026.pdf"
+                            onclick="selectPdfIssue(this)"
+                        >
+                            <span class="text-[11px] font-bold uppercase text-press-blue block">Journal mensuel</span>
+                            <span class="font-press-serif font-bold text-sm text-[#111111] block mt-0.5">
+                                Journal mensuel N°12 — Décembre 2026
+                            </span>
+                            <span class="text-xs text-[#525252] block mt-1">Décembre 2026</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="pdf-issue-btn"
+                            data-pdf="pdf/journal-mensuel-11-novembre-2026.pdf"
+                            data-title="Journal mensuel N°11 — Novembre 2026"
+                            data-meta="Novembre 2026 · pdf/journal-mensuel-11-novembre-2026.pdf"
+                            onclick="selectPdfIssue(this)"
+                        >
+                            <span class="text-[11px] font-bold uppercase text-press-blue block">Journal mensuel</span>
+                            <span class="font-press-serif font-bold text-sm text-[#111111] block mt-0.5">
+                                Journal mensuel N°11 — Novembre 2026
+                            </span>
+                            <span class="text-xs text-[#525252] block mt-1">Novembre 2026</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="pdf-issue-btn"
+                            data-pdf="pdf/dossier-portraits-mythologie.pdf"
+                            data-title="Dossier spécial — Portraits de la mythologie grecque"
+                            data-meta="Octobre 2026 · pdf/dossier-portraits-mythologie.pdf"
+                            onclick="selectPdfIssue(this)"
+                        >
+                            <span class="text-[11px] font-bold uppercase text-press-blue block">Dossier PDF</span>
+                            <span class="font-press-serif font-bold text-sm text-[#111111] block mt-0.5">
+                                Dossier spécial — Portraits de la mythologie grecque
+                            </span>
+                            <span class="text-xs text-[#525252] block mt-1">Octobre 2026</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DROITE : Lecteur PDF intégré -->
+                <div class="lg:col-span-8 border hairline bg-white flex flex-col">
+                    <div class="bg-[#F7F7F7] border-b hairline px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 id="pdf-current-title" class="font-press-serif font-bold text-base text-[#111111]">
+                                Journal mensuel N°12 — Décembre 2026
+                            </h3>
+                            <span id="pdf-current-meta" class="text-xs text-[#525252]">
+                                Décembre 2026 · pdf/journal-mensuel-12-decembre-2026.pdf
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a id="pdf-newtab-btn" href="pdf/journal-mensuel-12-decembre-2026.pdf" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 text-xs font-semibold border border-[#004B87] text-press-blue bg-white hover:bg-[#EDF3F9]">
+                                Ouvrir dans un nouvel onglet
+                            </a>
+                            <a id="pdf-dl-btn" href="pdf/journal-mensuel-12-decembre-2026.pdf" download
+                               class="px-3 py-1.5 text-xs font-semibold bg-press-blue text-white hover:bg-[#003561]">
+                                Télécharger
+                            </a>
+                        </div>
+                    </div>
+
+                    <iframe
+                        id="pdf-viewer"
+                        src="pdf/journal-mensuel-12-decembre-2026.pdf"
+                        title="Lecteur PDF intégré"
+                        class="w-full h-[560px] sm:h-[640px] bg-[#F7F7F7]"
+                    ></iframe>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. VUE 'categories' : CATÉGORIES
+             Accès direct aux articles et aux brèves de chacune des 4 catégories.
+        ================================================================== -->
+        <section id="view-categories" class="page-panel">
+            <div class="border-b-2 border-[#111111] pb-3 mb-6">
+                <h2 class="font-press-serif text-2xl sm:text-3xl font-bold text-[#111111]">Catégories</h2>
+                <p class="text-sm text-[#525252] mt-1">
+                    Accédez directement aux articles ou aux brèves de chaque rubrique.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Catégorie 1 : Dieux & Immortels -->
+                <div class="border hairline p-6 bg-white">
+                    <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Rubrique</span>
+                    <h3 class="font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">Dieux &amp; Immortels</h3>
+                    <p class="text-sm text-[#525252] mb-4">
+                        Les divinités de l'Olympe, leurs attributs, leurs rivalités et leurs interventions.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                        <button type="button" onclick="openCategoryArticles('Dieux & Immortels')" class="text-press-blue hover:underline">
+                            Voir les articles →
+                        </button>
+                        <button type="button" onclick="openCategoryBriefs('Dieux & Immortels')" class="text-press-blue hover:underline">
+                            Voir les brèves →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catégorie 2 : Portraits -->
+                <div class="border hairline p-6 bg-white">
+                    <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Rubrique</span>
+                    <h3 class="font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">Portraits</h3>
+                    <p class="text-sm text-[#525252] mb-4">
+                        Présentation ponctuelle d'un personnage marquant de la mythologie grecque.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                        <button type="button" onclick="openCategoryArticles('Portraits')" class="text-press-blue hover:underline">
+                            Voir les articles →
+                        </button>
+                        <button type="button" onclick="openCategoryBriefs('Portraits')" class="text-press-blue hover:underline">
+                            Voir les brèves →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catégorie 3 : La vie de la Rédac’ -->
+                <div class="border hairline p-6 bg-white">
+                    <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Rubrique</span>
+                    <h3 class="font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">La vie de la Rédac’</h3>
+                    <p class="text-sm text-[#525252] mb-4">
+                        Petits récits anecdotiques et coulisses de ce qu'il se passe à la rédaction.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                        <button type="button" onclick="openCategoryArticles('La vie de la Rédac’')" class="text-press-blue hover:underline">
+                            Voir les articles →
+                        </button>
+                        <button type="button" onclick="openCategoryBriefs('La vie de la Rédac’')" class="text-press-blue hover:underline">
+                            Voir les brèves →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catégorie 4 : La vie du site -->
+                <div class="border hairline p-6 bg-white">
+                    <span class="text-xs font-bold uppercase tracking-wider text-press-blue">Rubrique</span>
+                    <h3 class="font-press-serif text-xl font-bold text-[#111111] mt-1 mb-2">La vie du site</h3>
+                    <p class="text-sm text-[#525252] mb-4">
+                        Évolutions techniques et éditoriales du site, mises à jour et sorties de numéros.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                        <button type="button" onclick="openCategoryArticles('La vie du site')" class="text-press-blue hover:underline">
+                            Voir les articles →
+                        </button>
+                        <button type="button" onclick="openCategoryBriefs('La vie du site')" class="text-press-blue hover:underline">
+                            Voir les brèves →
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         PIED DE PAGE SOBRE
+    ====================================================================== -->
+    <footer class="border-t-2 border-[#111111] bg-[#F7F7F7] mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#525252]">
+            <div>
+                <strong class="font-press-serif text-[#111111]">L'Écho de l'Olympe</strong>
+                <span class="mx-2">—</span>
+                <span>Quotidien d'informations sur la mythologie grecque</span>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider">
+                <button type="button" onclick="navigateTo('home')" class="hover:text-[#004B87]">À la Une</button>
+                <button type="button" onclick="navigateTo('articles')" class="hover:text-[#004B87]">Articles</button>
+                <button type="button" onclick="navigateTo('briefs')" class="hover:text-[#004B87]">Brèves</button>
+                <button type="button" onclick="navigateTo('pdfs')" class="hover:text-[#004B87]">Documents PDF</button>
+                <button type="button" onclick="navigateTo('categories')" class="hover:text-[#004B87]">Catégories</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT DE NAVIGATION, FILTRAGE ET LECTEUR PDF
+    ====================================================================== -->
+    <script>
+        // Affiche une seule page parmi : 'home', 'article', 'articles', 'briefs', 'pdfs', 'categories'
+        function navigateTo(viewName) {
+            document.querySelectorAll('.page-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            const targetPanel = document.getElementById('view-' + viewName);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            const activeNavKey = viewName === 'article' ? 'articles' : viewName;
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.getAttribute('data-tab') === activeNavKey);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Charge un article complet depuis #article-store dans #article-stage et ouvre la vue 'article'
+        function openArticleById(articleId) {
+            const sourceArticle = document.querySelector('#article-store article[data-id="' + articleId + '"]');
+            const stage = document.getElementById('article-stage');
+            if (sourceArticle && stage) {
+                stage.innerHTML = sourceArticle.innerHTML;
+                navigateTo('article');
+            }
+        }
+
+        // Filtre la liste des articles sur la vue 'articles'
+        function filterArticles(categoryName) {
+            document.querySelectorAll('#articles-filter-bar .cat-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-filter') === categoryName);
+            });
+
+            document.querySelectorAll('#articles-catalog .article-entry').forEach(entry => {
+                const match = categoryName === 'Tous' || entry.getAttribute('data-category') === categoryName;
+                entry.style.display = match ? '' : 'none';
+            });
+        }
+
+        // Filtre la liste des brèves sur la vue 'briefs'
+        function filterBriefs(categoryName) {
+            document.querySelectorAll('#briefs-filter-bar .cat-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-filter') === categoryName);
+            });
+
+            document.querySelectorAll('#briefs-catalog .brief-entry').forEach(entry => {
+                const match = categoryName === 'Tous' || entry.getAttribute('data-category') === categoryName;
+                entry.style.display = match ? '' : 'none';
+            });
+        }
+
+        // Raccourcis depuis la page 'categories' vers les articles ou brèves filtrés
+        function openCategoryArticles(categoryName) {
+            navigateTo('articles');
+            filterArticles(categoryName);
+        }
+
+        function openCategoryBriefs(categoryName) {
+            navigateTo('briefs');
+            filterBriefs(categoryName);
+        }
+
+        // Sélection d'un document PDF dans la vue 'pdfs'
+        function selectPdfIssue(buttonEl) {
+            const pdfPath = buttonEl.getAttribute('data-pdf');
+            const pdfTitle = buttonEl.getAttribute('data-title');
+            const pdfMeta = buttonEl.getAttribute('data-meta');
+
+            document.querySelectorAll('#pdf-issue-list .pdf-issue-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            buttonEl.classList.add('active');
+
+            document.getElementById('pdf-viewer').src = pdfPath;
+            document.getElementById('pdf-current-title').textContent = pdfTitle;
+            document.getElementById('pdf-current-meta').textContent = pdfMeta;
+            document.getElementById('pdf-newtab-btn').href = pdfPath;
+            document.getElementById('pdf-dl-btn').href = pdfPath;
+        }
+    </script>
+</body>
+</html>
