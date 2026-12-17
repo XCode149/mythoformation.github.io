@@ -423,6 +423,85 @@
             ============================================================== -->
             <div id="article-store" class="hidden">
 
+                 <!-- ARTICLE : LA VIE DU SITE (cliquez sur le bon bouton) -->
+                <article data-id="boutonpdf" data-category="La vie du site" data-date="17 décembre 2026" data-author="La rédaction">
+                    <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
+                        <button type="button" onclick="navigateTo('home')" class="text-press-blue hover:underline">À la Une</button>
+                        <span class="mx-1.5">/</span>
+                        <button type="button" onclick="openCategoryArticles('La vie du site')" class="text-press-blue hover:underline">La vie du site</button>
+                        <span class="mx-1.5">/</span>
+                        <span class="text-[#111111] font-medium">Article</span>
+                    </nav>
+
+                    <button type="button" onclick="navigateTo('home')" class="text-sm font-semibold text-press-blue hover:underline inline-block mb-5">
+                        ← Retour à la Une
+                    </button>
+
+                    <div class="mb-2">
+                        <span class="inline-block bg-press-blue text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1">
+                            La vie du site
+                        </span>
+                    </div>
+
+                    <h1 class="font-press-serif text-2xl sm:text-4xl font-bold leading-tight text-[#111111] mb-3">
+                        PDF : quel bouton utiliser pour tout voir ?
+                    </h1>
+
+                    <div class="text-sm text-[#525252] pb-4 border-b hairline mb-6">
+                        Publié le <strong class="text-[#111111]">17 décembre 2026</strong> · Par <strong class="text-[#111111]">La rédaction</strong>
+                    </div>
+
+                    <figure class="mb-6">
+                        <img
+                            src="https://xcode149.github.io/mythoformation.github.io/attention_bouton.jpeg"
+                            onerror="this.src='https://placehold.co/960x500/F7F7F7/111111?text=attention+au+bouton'"
+                            alt="Vue sur une colonne grecque antique"
+                            class="w-full h-auto border hairline"
+                        >
+                        <figcaption class="text-xs text-[#525252] mt-2">
+                            Vue sur une page du site.
+                        </figcaption>
+                    </figure>
+
+                    <p class="article-lead-bold">
+                        L'espace dédié aux journaux pdf permet de voir seulement la 1ère page de chaque journal. Notre developpeur a résolut le problème et nous explique comment eviter ce bug.
+                    </p>
+
+                    <div class="article-full-body">
+                        <p>
+                            Du haut de l'Olympe, notre développeur aux doigts de roi a découvert que le preview pdf ne fonctionnait pas correctement. Pour rappel, le but de cette fonction était d'éviter d'avoir à cliquer sur le bouton qui ouvre dans un nouvel onglet.
+                        </p>
+
+                        <div class="bg-[#F7F7F7] border-l-4 border-[#004B87] p-4 my-6">
+                            <p class="font-bold text-sm uppercase tracking-wider text-press-blue !mb-1">Un développement correctement mené</p>
+                            <p class="text-sm text-[#111111] !mb-0">
+                                Contourner les bugs, le développeur sait faire ! Comme expliqué dans le dernier article, il écrit et classe les textes directement dans le code HTML, sans automatisme superflu. Une façon de garder la main sur le rythme du site, entre brèves quotidiennes et numéros mensuels. Ce n'est donc pas pareil du tout à gerer. Un grand merci à lui.
+                            </p>
+                        </div>
+
+                        <p>
+                            L'espace "documents pdf" ne fonctionne, aujourd'hui, que pour afficher la première page seulement de chaque document. Pour voir en entier, il faut donc demander au roi du code et voici sa réponse :
+                        </p>
+
+                        <p>
+                            « Pour afficher chacun de ces numéros en entier, il ne faut pas ”juste„ regarder sur la page documents pdf, mais bien utiliser le bouton "ouvrir dans un nouvel onglet". La correction de cette page web prenant trop de temps, je ne puis que vous proposer cette option, qui est déjà bien utile. Aux lecteurs, aux rédacteurs, Le Dev'. »
+                        </p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t-2 border-[#111111]">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#111111] mb-4">À lire aussi</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="openArticleById('athena-olivier')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Dieux &amp; Immortels</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Athéna et Poséidon : comment l'olivier a remporté le patronage d'Athènes</span>
+                            </button>
+                            <button type="button" onclick="openArticleById('portrait-penelope')" class="text-left border hairline p-4 hover:bg-[#F7F7F7]">
+                                <span class="text-xs font-bold uppercase text-press-blue block mb-1">Portraits</span>
+                                <span class="font-press-serif font-bold text-[#111111]">Portrait : Pénélope, la patience stratégique d’Ithaque</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
                 <!-- ARTICLE : LA VIE DU SITE (REFONTE) -->
                 <article data-id="refonte-site" data-category="La vie du site" data-date="17 décembre 2026" data-author="La rédaction">
                     <nav class="text-xs text-[#525252] mb-4" aria-label="Fil d'Ariane">
